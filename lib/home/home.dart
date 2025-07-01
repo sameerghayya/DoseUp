@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
 import 'package:pharmacy/Profile/profile.dart';
-import 'package:pharmacy/home/bottomnavigatonbarConttroller.dart';
+import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/notifiaction/notifications_screen.dart';
 import 'package:pharmacy/search/search.dart';
@@ -20,6 +19,7 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => Scaffold(
+        body: pages[controller.currentindex.value],
         appBar: AppBar(
           leading: IconButton(
               onPressed: () {
@@ -49,18 +49,17 @@ class Home extends StatelessWidget {
             ),
           )),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-            currentIndex: controller.currentindex.value,
-            onTap: controller.changetab,
-            backgroundColor: Colors.grey.shade100,
-            selectedItemColor: Colors.blue,
-            items: [
-              BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-              BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Setting'),
-              BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-            ]),
-        body: Container(
-          child: pages.elementAt(controller.currentindex.value),
+        bottomNavigationBar: NavigationBar(
+          indicatorColor: Theme.of(context).brightness == Brightness.dark
+              ? Colors.blue.shade800
+              : Colors.blue.shade100,
+          selectedIndex: controller.currentindex.value,
+          onDestinationSelected: controller.changetab,
+          destinations: [
+            NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+            NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
+            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+          ],
         ),
       ),
     );

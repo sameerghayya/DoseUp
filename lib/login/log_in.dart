@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pharmacy/home/home.dart';
+import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/login/login_func.dart';
+import 'package:pharmacy/login/shared_preferences.dart';
 
 class LoginScreen extends StatelessWidget {
-  @override
   final TextEditingController username = TextEditingController();
   final TextEditingController password = TextEditingController();
 
-  static final GlobalKey<FormState> _formStateKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formStateKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -30,14 +31,16 @@ class LoginScreen extends StatelessWidget {
                 height: 200,
                 width: 250,
                 "Images/WhatsApp Image 2025-06-20 at 22.47.24_247765a0.jpg"),
-            Text(
-              'Enter your username',
-              textAlign: TextAlign.left,
-            ),
             Form(
               key: _formStateKey,
               child: Column(
                 children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Enter your username',
+                    ),
+                  ),
                   TextFormField(
                       controller: username,
                       decoration: InputDecoration(
@@ -54,6 +57,7 @@ class LoginScreen extends StatelessWidget {
                         return null;
                       }),
                   const SizedBox(height: 16),
+                  Align(alignment: Alignment.centerLeft, child: Text('Enter your password')),
                   TextFormField(
                     controller: password,
                     decoration: InputDecoration(
@@ -70,18 +74,25 @@ class LoginScreen extends StatelessWidget {
                       } else if (value.length < 8) {
                         return 'Password must be at least 8 characters';
                       }
+                      return null;
                     },
                   ),
                   const SizedBox(height: 24),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepPurple,
-                      foregroundColor: Colors.white,
+                  MaterialButton(
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.blue.shade500
+                        : Colors.blue.shade100,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.0),
                     ),
                     child: const Text('Sign In'),
                     onPressed: () {
                       login(username.text, password.text);
-                      Get.to(() => Home());
+                      if (success = false) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text('Wrong username or password'),
+                        ));
+                      }
                     },
                   ),
                 ],

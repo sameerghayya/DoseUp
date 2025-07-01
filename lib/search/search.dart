@@ -4,6 +4,8 @@ class Search extends StatelessWidget {
   Search({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: Text('search'),
+    );
   }
 }

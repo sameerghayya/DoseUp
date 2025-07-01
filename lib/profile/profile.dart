@@ -4,6 +4,8 @@ class Profile extends StatelessWidget {
   Profile({super.key});
   @override
   Widget build(BuildContext context) {
-    return Scaffold();
+    return Scaffold(
+      body: Text('profile'),
+    );
   }
 }

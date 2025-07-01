@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pharmacy/home/home.dart';
+import 'package:pharmacy/extras/theme.dart';
 import 'package:pharmacy/login/log_in.dart';
 
 void main() {
@@ -12,6 +12,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      title: 'DoseUp',
+      themeMode: ThemeService().theme,
+      darkTheme: ThemeData.dark(),
       debugShowCheckedModeBanner: false,
       home: LoginScreen(),
     );
