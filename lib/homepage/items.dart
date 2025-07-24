@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 List<String> buttonlabels = [
-  'Buy ',
+  'Purchase ',
   'Sell',
   'Purchase Bills',
   'Selling Bills',
-  'Distributors',
+  'Suppliers',
 ];
 List<Color> buttoncolors = [
   Colors.redAccent,

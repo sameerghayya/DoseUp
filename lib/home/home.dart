@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:pharmacy/Profile/profile.dart';
 import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
-import 'package:pharmacy/notifiaction/notifications_screen.dart';
-import 'package:pharmacy/search/search.dart';
 import 'package:pharmacy/setting/setting.dart';
 
 class Home extends StatelessWidget {
@@ -17,51 +15,49 @@ class Home extends StatelessWidget {
   Home({super.key});
   @override
   Widget build(BuildContext context) {
-    return Obx(
-      () => Scaffold(
-        body: pages[controller.currentindex.value],
-        appBar: AppBar(
-          leading: IconButton(
-              onPressed: () {
-                Get.to(Notifications());
-              },
-              icon: Icon(
-                Icons.notifications,
-                size: 30,
-              )),
-          actions: [
-            IconButton(
-              onPressed: () {
-                Get.to(Search());
-              },
-              icon: Icon(
-                Icons.search,
-                size: 30,
+    return Obx(() => Scaffold(
+          body: pages[controller.currentindex.value],
+          appBar: AppBar(
+            leading: IconButton(
+                onPressed: () {
+                  Get.toNamed('/Notification');
+                },
+                icon: Icon(
+                  Icons.notifications,
+                  size: 30,
+                )),
+            actions: [
+              IconButton(
+                onPressed: () {
+                  Get.toNamed('/Search');
+                },
+                icon: Icon(
+                  Icons.search,
+                  size: 30,
+                ),
               ),
-            ),
-          ],
-          title: Center(
-              child: Text(
-            'DoseUp',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 30,
-            ),
-          )),
-        ),
-        bottomNavigationBar: NavigationBar(
-          indicatorColor: Theme.of(context).brightness == Brightness.dark
-              ? Colors.blue.shade800
-              : Colors.blue.shade100,
-          selectedIndex: controller.currentindex.value,
-          onDestinationSelected: controller.changetab,
-          destinations: [
-            NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.settings), label: 'Settings'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
-          ],
-        ),
-      ),
-    );
+            ],
+            title: Center(
+                child: Text(
+              'DoseUp',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 30,
+              ),
+            )),
+          ),
+          bottomNavigationBar: NavigationBar(
+            indicatorColor: Theme.of(context).brightness == Brightness.dark
+                ? Colors.blue.shade800
+                : Colors.blue.shade100,
+            selectedIndex: controller.currentindex.value,
+            onDestinationSelected: controller.changetab,
+            destinations: [
+              NavigationDestination(icon: Icon(Icons.home), label: 'HomePage'),
+              NavigationDestination(icon: const Icon(Icons.settings), label: 'Settings'),
+              NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+            ],
+          ),
+        ));
   }
 }

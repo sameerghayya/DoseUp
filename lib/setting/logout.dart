@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pharmacy/extras/link.dart';
 import 'package:http/http.dart' as http;
-import 'package:pharmacy/login/log_in.dart';
+import 'package:pharmacy/login/login_func.dart';
 import 'package:pharmacy/login/shared_preferences.dart';
 
 Future<void> logout(String token) async {
@@ -17,7 +17,8 @@ Future<void> logout(String token) async {
   if (response.statusCode == 200) {
     print('Logged out successfully');
     await clearToken();
-    Get.off(LoginScreen());
+    loggdIin = false;
+    Get.offNamed('/LoginScreen');
   } else {
     print('Logout failed: ${response.statusCode}');
     Get.snackbar(
@@ -26,7 +27,7 @@ Future<void> logout(String token) async {
       snackPosition: SnackPosition.BOTTOM,
       backgroundColor: Colors.red,
       colorText: Colors.white,
-      margin: EdgeInsets.all(16),
+      margin: const EdgeInsets.all(16),
     );
   }
 }

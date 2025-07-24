@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
+import 'package:pharmacy/login/validation.dart';
+import 'package:pharmacy/main.dart';
 import 'package:pharmacy/extras/theme.dart';
 import 'package:pharmacy/login/log_in.dart';
 import 'package:pharmacy/login/login_func.dart';
@@ -8,6 +9,8 @@ import 'package:pharmacy/login/shared_preferences.dart';
 import 'package:pharmacy/setting/logout.dart';
 
 class Setting extends StatelessWidget {
+  final ThemeController themeController = Get.find();
+  final Validation valid = Get.find<Validation>();
   Setting({super.key});
   @override
   Widget build(BuildContext context) {
@@ -36,18 +39,25 @@ class Setting extends StatelessWidget {
                     MaterialButton(
                       minWidth: double.infinity,
                       height: 80,
+                      elevation: 0,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey.shade900
+                          : Colors.grey.shade200,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
                       onPressed: () {
                         Get.defaultDialog(
                           title: 'Choose Theme',
                           content: Column(
                             children: [
                               MaterialButton(
-                                onPressed: () {
-                                  ThemeService().switchTheme(false);
+                                onPressed: () async {
+                                  themeController.setLightMode();
                                   Get.back();
                                 },
                                 highlightColor: Colors.transparent,
-                                splashColor: Colors.blue.shade200,
+                                splashColor: Colors.grey.shade500,
                                 child: Text(
                                   'Light Mode',
                                   style: TextStyle(
@@ -61,20 +71,20 @@ class Setting extends StatelessWidget {
                                 minWidth: double.maxFinite,
                                 height: 50,
                                 color: Theme.of(context).brightness == Brightness.dark
-                                    ? Colors.blue.shade500
-                                    : Colors.blue.shade100,
+                                    ? Colors.grey.shade900
+                                    : Colors.grey.shade200,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                               ),
                               SizedBox(height: 20),
                               MaterialButton(
-                                onPressed: () {
-                                  ThemeService().switchTheme(true);
+                                onPressed: () async {
+                                  themeController.setDarkMode();
                                   Get.back();
                                 },
                                 highlightColor: Colors.transparent,
-                                splashColor: Colors.blue.shade200,
+                                splashColor: Colors.grey.shade500,
                                 child: Text(
                                   'Dark Mode',
                                   style: TextStyle(
@@ -88,8 +98,8 @@ class Setting extends StatelessWidget {
                                 highlightElevation: 0,
                                 height: 50,
                                 color: Theme.of(context).brightness == Brightness.dark
-                                    ? Colors.blue.shade500
-                                    : Colors.blue.shade100,
+                                    ? Colors.grey.shade900
+                                    : Colors.grey.shade200,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
@@ -99,11 +109,11 @@ class Setting extends StatelessWidget {
                                 onPressed: () {
                                   Get.back();
                                 },
-                                splashColor: Colors.blue.shade200,
+                                splashColor: Colors.grey.shade500,
                                 elevation: 0,
                                 color: Theme.of(context).brightness == Brightness.dark
-                                    ? Colors.blue.shade500
-                                    : Colors.blue.shade100,
+                                    ? Colors.grey.shade900
+                                    : Colors.grey.shade200,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
@@ -123,18 +133,39 @@ class Setting extends StatelessWidget {
                       },
                       child: Align(alignment: Alignment.centerLeft, child: Text("Display mode")),
                     ),
-                    MaterialButton(
-                      minWidth: double.infinity,
-                      height: 80,
-                      onPressed: () {},
-                      child: Align(alignment: Alignment.centerLeft, child: Text("Another setting")),
+                    SizedBox(
+                      height: 10,
                     ),
                     MaterialButton(
                       minWidth: double.infinity,
                       height: 80,
+                      elevation: 0,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey.shade900
+                          : Colors.grey.shade200,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
+                      onPressed: () {},
+                      child: Align(alignment: Alignment.centerLeft, child: Text("Another setting")),
+                    ),
+                    SizedBox(
+                      height: 10,
+                    ),
+                    MaterialButton(
+                      minWidth: double.infinity,
+                      height: 80,
+                      elevation: 0,
+                      color: Theme.of(context).brightness == Brightness.dark
+                          ? Colors.grey.shade900
+                          : Colors.grey.shade200,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.0),
+                      ),
                       onPressed: () async {
                         String? token = await getToken();
-                        logout(token.toString());
+                        print(token);
+                        logout(token!);
                       },
                       child: Align(alignment: Alignment.centerLeft, child: Text("Logout")),
                     ),

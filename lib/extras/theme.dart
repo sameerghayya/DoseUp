@@ -1,13 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class ThemeService {
-  final _themeMode = ThemeMode.light.obs;
+class ThemeController extends GetxController {
+  var isDarkMode = false.obs;
 
-  ThemeMode get theme => _themeMode.value;
+  @override
+  void onInit() {
+    loadTheme();
+    super.onInit();
+  }
 
-  void switchTheme(bool isDarkMode) {
-    _themeMode.value = isDarkMode ? ThemeMode.dark : ThemeMode.light;
-    Get.changeThemeMode(_themeMode.value);
+  Future<void> loadTheme() async {
+    final pref = await SharedPreferences.getInstance();
+    bool savedDarkMode = pref.getBool('isDarkMode') ?? false;
+    isDarkMode.value = savedDarkMode;
+    Get.changeTheme(savedDarkMode ? ThemeData.dark() : ThemeData.light());
+  }
+
+  Future<void> setDarkMode() async {
+    final pref = await SharedPreferences.getInstance();
+    await pref.setBool('isDarkMode', true);
+    isDarkMode.value = true;
+    Get.changeTheme(ThemeData.dark());
+  }
+
+  Future<void> setLightMode() async {
+    final pref = await SharedPreferences.getInstance();
+    await pref.setBool('isDarkMode', false);
+    isDarkMode.value = false;
+    Get.changeTheme(ThemeData.light());
   }
 }

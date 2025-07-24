@@ -5,7 +5,7 @@ class Profile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Text('profile'),
+      body: const Text('profile'),
     );
   }
 }
