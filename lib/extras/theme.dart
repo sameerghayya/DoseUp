@@ -1,34 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeController extends GetxController {
-  var isDarkMode = false.obs;
+  RxBool isDarkMode = false.obs;
 
   @override
   void onInit() {
-    loadTheme();
     super.onInit();
+    loadTheme();
   }
 
   Future<void> loadTheme() async {
-    final pref = await SharedPreferences.getInstance();
-    bool savedDarkMode = pref.getBool('isDarkMode') ?? false;
-    isDarkMode.value = savedDarkMode;
-    Get.changeTheme(savedDarkMode ? ThemeData.dark() : ThemeData.light());
+    final prefs = await SharedPreferences.getInstance();
+    final savedTheme = prefs.getBool('isDarkMode') ?? false;
+    isDarkMode.value = savedTheme;
+    Get.changeThemeMode(savedTheme ? ThemeMode.dark : ThemeMode.light);
   }
 
   Future<void> setDarkMode() async {
-    final pref = await SharedPreferences.getInstance();
-    await pref.setBool('isDarkMode', true);
+    final prefs = await SharedPreferences.getInstance();
     isDarkMode.value = true;
-    Get.changeTheme(ThemeData.dark());
+    await prefs.setBool('isDarkMode', true);
+    Get.changeThemeMode(ThemeMode.dark);
   }
 
   Future<void> setLightMode() async {
-    final pref = await SharedPreferences.getInstance();
-    await pref.setBool('isDarkMode', false);
+    final prefs = await SharedPreferences.getInstance();
     isDarkMode.value = false;
-    Get.changeTheme(ThemeData.light());
+    await prefs.setBool('isDarkMode', false);
+    Get.changeThemeMode(ThemeMode.light);
   }
 }

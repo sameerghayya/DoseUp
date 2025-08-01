@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:pharmacy/Profile/profile.dart';
 import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
+import 'package:pharmacy/login/validationController.dart';
 import 'package:pharmacy/setting/setting.dart';
 
 class Home extends StatelessWidget {
+  final ValidationController controllers = Get.put(ValidationController());
   final BottomNavigationBarController controller = Get.put(BottomNavigationBarController());
   final List<Widget> pages = [
     Homepage(),
@@ -53,7 +55,7 @@ class Home extends StatelessWidget {
             selectedIndex: controller.currentindex.value,
             onDestinationSelected: controller.changetab,
             destinations: [
-              NavigationDestination(icon: Icon(Icons.home), label: 'HomePage'),
+              NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
               NavigationDestination(icon: const Icon(Icons.settings), label: 'Settings'),
               NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
             ],

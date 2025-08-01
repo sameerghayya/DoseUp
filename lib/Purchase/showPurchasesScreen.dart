@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:pharmacy/Purchase/showPurchaseController.dart';
+
+class PurchaseListScreen extends StatelessWidget {
+  final controller = Get.put(PurchaseListController());
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          'All Purchases',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.refresh),
+            color: Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
+            onPressed: () {
+              controller.fetchInvoices();
+            },
+          ),
+        ],
+      ),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        }
+
+        if (controller.invoices.isEmpty) {
+          return Center(child: Text("No purchases found."));
+        }
+        return ListView.builder(
+          itemCount: controller.invoices.length,
+          itemBuilder: (context, index) {
+            final purchase = controller.invoices[index];
+            return Card(
+              margin: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              elevation: 0,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: ListTile(
+                title: Text(
+                  'ID: ${purchase.id}',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                tileColor: Theme.of(context).brightness == Brightness.dark
+                    ? Colors.grey.shade900
+                    : Colors.grey.shade300,
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'User: ${purchase.user}',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      'Supplier: ${purchase.supplier}',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(
+                      'Total Price: ${purchase.totalPrice}',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+                trailing: Container(
+                  width: 100,
+                  child: Row(
+                    children: [
+                      IconButton(
+                          icon: Icon(
+                            Icons.edit,
+                          ),
+                          onPressed: () {}),
+                      IconButton(
+                        icon: Icon(
+                          Icons.delete,
+                          color: Colors.red,
+                          size: 30,
+                        ),
+                        onPressed: () {},
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        );
+      }),
+    );
+  }
+}
