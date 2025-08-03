@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:http/http.dart' as http;
-import 'package:pharmacy/Purchase/showPurchasesClass.dart';
+import 'package:pharmacy/Purchase/showPurchase/showPurchasesClass.dart';
 import 'package:pharmacy/extras/link.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

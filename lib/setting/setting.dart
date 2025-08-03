@@ -33,7 +33,7 @@ class Setting extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10)),
                 child: Text(
                   'Setting',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
                 ),
               ),
             ),

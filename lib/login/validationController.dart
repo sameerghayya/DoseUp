@@ -35,8 +35,6 @@ class ValidationController extends GetxController {
   void onClose() {
     usernamecontroller.clear();
     passwordcontroller.clear();
-    passwordcontroller.dispose();
-    usernamecontroller.dispose();
     super.onClose();
   }
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:pharmacy/Purchase/purchaseClass.dart';
-import 'package:pharmacy/Purchase/purchaseController.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseController.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
 
@@ -36,6 +36,7 @@ class AddPurchaseScreen extends StatelessWidget {
               purchasecontroller.suppliersfetchcontroller.suppliers.isEmpty) {
             return Center(child: CircularProgressIndicator());
           }
+
           return Form(
             key: formKey,
             child: SingleChildScrollView(
@@ -272,9 +273,9 @@ class AddPurchaseScreen extends StatelessWidget {
                           : () {
                               if (formKey.currentState!.validate()) {
                                 final batch = Batches(
-                                  barcode: barcodeController.text,
                                   medicineID: null,
                                   medicinedetails: MedicineDetails(
+                                    barcode: barcodeController.text,
                                     scientificNameID: null,
                                     scienteficname: ScienteficName(
                                       name: scientificNameController.text,

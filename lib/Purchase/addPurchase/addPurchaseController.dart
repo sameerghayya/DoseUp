@@ -70,16 +70,8 @@ class Purchasecontroller extends GetxController {
           snackPosition: SnackPosition.BOTTOM,
           margin: EdgeInsets.all(16),
         );
-      } else if (response.statusCode == 422) {
-        Get.snackbar(
-          'Error',
-          'Already Exists',
-          backgroundColor: Colors.orangeAccent,
-          colorText: Colors.white,
-          snackPosition: SnackPosition.BOTTOM,
-          margin: EdgeInsets.all(16),
-        );
       } else {
+        print(response.body);
         Get.snackbar(
           "Error",
           "Failed: ${response.body}",

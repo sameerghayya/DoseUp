@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
-import 'package:pharmacy/Purchase/showPurchaseController.dart';
+import 'package:pharmacy/Purchase/purchaseDetails/purchaseDetailScreen.dart';
+import 'package:pharmacy/Purchase/showPurchase/showPurchaseController.dart';
 
 class PurchaseListScreen extends StatelessWidget {
   final controller = Get.put(PurchaseListController());
@@ -44,6 +45,9 @@ class PurchaseListScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: ListTile(
+                onTap: () {
+                  Get.to(() => Purchasedetailscreen(purchaseId: purchase.id));
+                },
                 title: Text(
                   'ID: ${purchase.id}',
                   style: TextStyle(fontWeight: FontWeight.bold),

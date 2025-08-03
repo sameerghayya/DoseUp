@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:pharmacy/Purchase/addPurchaseScreen.dart';
-import 'package:pharmacy/Purchase/showPurchasesScreen.dart';
+import 'package:pharmacy/Medicines/medicinesScreen.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseScreen.dart';
+import 'package:pharmacy/Purchase/showPurchase/showPurchasesScreen.dart';
 import 'package:pharmacy/Suppliers/showSuppliersScreen.dart';
 import 'package:pharmacy/homepage/items.dart';
 import 'package:pharmacy/login/validationController.dart';
@@ -61,21 +62,22 @@ class Homepage extends StatelessWidget {
                             switch (index) {
                               case 0:
                                 print('Purchase Tapped');
-                                await Future.delayed(Duration(milliseconds: 500));
                                 Get.to(() => AddPurchaseScreen());
-
                                 break;
                               case 1:
+                                print('Medicines Clicked');
+                                Get.to(() => MedicinesScreen());
+                              case 2:
                                 print('Sell Tapped');
                                 break;
-                              case 2:
+                              case 3:
                                 print('Purchase Bills Tapped');
                                 Get.to(() => PurchaseListScreen());
                                 break;
-                              case 3:
+                              case 4:
                                 print('Selling Bills Tapped');
                                 break;
-                              case 4:
+                              case 5:
                                 print('Suppliers Tapped');
                                 Get.to(() => Showsuppliersscreen());
                                 break;

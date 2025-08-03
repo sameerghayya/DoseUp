@@ -12,7 +12,6 @@ class Purchase {
 }
 
 class Batches {
-  String? barcode;
   int? medicineID;
   MedicineDetails? medicinedetails;
   String? expirationDate;
@@ -20,7 +19,6 @@ class Batches {
   double? purchacePrice;
 
   Batches({
-    this.barcode,
     required this.medicineID,
     required this.medicinedetails,
     required this.expirationDate,
@@ -29,7 +27,6 @@ class Batches {
   });
 
   Map<String, dynamic> toJson() => {
-        "barcode": barcode,
         "medicine_id": medicineID,
         "medicine": medicinedetails?.toJson(),
         "expiration_date": expirationDate,
@@ -39,6 +36,7 @@ class Batches {
 }
 
 class MedicineDetails {
+  String? barcode;
   int? scientificNameID;
   ScienteficName? scienteficname;
   String? tradeName;
@@ -47,6 +45,7 @@ class MedicineDetails {
   String? dose;
 
   MedicineDetails({
+    required this.barcode,
     required this.scientificNameID,
     required this.scienteficname,
     required this.tradeName,
@@ -56,6 +55,7 @@ class MedicineDetails {
   });
 
   Map<String, dynamic> toJson() => {
+        "barcode": barcode,
         "scientific_name_id": scientificNameID,
         "scientific_name": scienteficname?.toJson(),
         "trade_name": tradeName,

@@ -41,7 +41,8 @@ class LoginScreen extends StatelessWidget {
                         controller: valid.usernamecontroller,
                         decoration: InputDecoration(
                           errorText: valid.usernameerror.value,
-                          labelText: 'Enter username',
+                          hintText: 'Enter username',
+                          labelStyle: TextStyle(color: Colors.black),
                           floatingLabelBehavior: FloatingLabelBehavior.auto,
                           filled: true,
                           fillColor: Theme.of(context).brightness == Brightness.dark
@@ -60,7 +61,7 @@ class LoginScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           errorText: valid.passworderror.value,
                           floatingLabelBehavior: FloatingLabelBehavior.auto,
-                          labelText: 'Enter password',
+                          hintText: 'Enter password',
                           filled: true,
                           fillColor: Theme.of(context).brightness == Brightness.dark
                               ? Colors.grey.shade800
