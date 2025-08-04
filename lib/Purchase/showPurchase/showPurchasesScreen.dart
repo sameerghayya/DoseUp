@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:pharmacy/Purchase/purchaseDetails/purchaseDetailScreen.dart';
 import 'package:pharmacy/Purchase/showPurchase/showPurchaseController.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class PurchaseListScreen extends StatelessWidget {
   final controller = Get.put(PurchaseListController());
@@ -72,25 +73,17 @@ class PurchaseListScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                trailing: Container(
-                  width: 100,
-                  child: Row(
-                    children: [
-                      IconButton(
-                          icon: Icon(
-                            Icons.edit,
-                          ),
-                          onPressed: () {}),
-                      IconButton(
-                        icon: Icon(
-                          Icons.delete,
-                          color: Colors.red,
-                          size: 30,
-                        ),
-                        onPressed: () {},
-                      ),
-                    ],
-                  ),
+                trailing: MaterialButton(
+                  height: 100,
+                  color:
+                      Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor1,
+                  onPressed: () {
+                    Get.to(() => Purchasedetailscreen(purchaseId: purchase.id));
+                  },
+                  child: Icon(Icons.arrow_forward, color: Colors.white),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  padding: EdgeInsets.zero,
+                  elevation: 2,
                 ),
               ),
             );

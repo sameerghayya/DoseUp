@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/home/home.dart';
 import 'package:pharmacy/login/shared_preferences.dart';
 import 'package:pharmacy/login/validationController.dart';
@@ -13,7 +14,9 @@ class LoginScreen extends StatelessWidget {
         height: 1000,
         decoration: BoxDecoration(
             gradient: LinearGradient(
-          colors: [Colors.blue.shade800, Colors.black],
+          colors: Theme.of(context).brightness == Brightness.dark
+              ? [mySeedColor1, Colors.black]
+              : [mySeedColor2, Colors.black],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         )),
@@ -83,8 +86,8 @@ class LoginScreen extends StatelessWidget {
                     : MaterialButton(
                         minWidth: double.infinity,
                         color: Theme.of(context).brightness == Brightness.dark
-                            ? Colors.blue.shade500
-                            : Colors.blue.shade200,
+                            ? mySeedColor1
+                            : mySeedColor2,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12.0),
                         ),

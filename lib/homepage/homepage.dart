@@ -5,6 +5,7 @@ import 'package:pharmacy/Medicines/medicinesScreen.dart';
 import 'package:pharmacy/Purchase/addPurchase/addPurchaseScreen.dart';
 import 'package:pharmacy/Purchase/showPurchase/showPurchasesScreen.dart';
 import 'package:pharmacy/Suppliers/showSuppliersScreen.dart';
+import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/homepage/items.dart';
 import 'package:pharmacy/login/validationController.dart';
 
@@ -30,11 +31,9 @@ class Homepage extends StatelessWidget {
                   child: Container(
                     padding: EdgeInsets.all(5),
                     decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [Colors.blue.shade800, Colors.black],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: Theme.of(context).brightness == Brightness.dark
+                            ? mySeedColor1
+                            : mySeedColor2,
                         borderRadius: BorderRadius.circular(10)),
                     child: Text(
                       'Homepage',
@@ -87,20 +86,42 @@ class Homepage extends StatelessWidget {
                             color: Colors.transparent,
                             child: Ink(
                                 decoration: BoxDecoration(
-                                  color: buttoncolors[index],
-                                  borderRadius: BorderRadius.circular(12),
+                                  color: Theme.of(context).brightness == Brightness.dark
+                                      ? Colors.grey.shade900
+                                      : Colors.grey.shade200,
+                                  borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Icon(
-                                      buttonicons[index],
-                                      size: 40,
+                                    Container(
+                                      width: 80,
+                                      height: 80,
+                                      decoration: BoxDecoration(
+                                        color: buttoncolors[index],
+                                        shape: BoxShape.circle,
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.white12,
+                                            blurRadius: 8,
+                                            offset: Offset(0, 4),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Icon(
+                                        buttonicons[index],
+                                        size: 50,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 5,
                                     ),
                                     Text(
                                       buttonlabels[index],
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Theme.of(context).brightness == Brightness.dark
+                                            ? Colors.white
+                                            : Colors.black,
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16,
                                       ),
@@ -116,7 +137,8 @@ class Homepage extends StatelessWidget {
           ),
         ),
         floatingActionButton: FloatingActionButton(
-          backgroundColor: Colors.blueAccent,
+          backgroundColor:
+              Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor2,
           focusColor: Colors.blueAccent,
           foregroundColor: Colors.blueAccent,
           child: Icon(

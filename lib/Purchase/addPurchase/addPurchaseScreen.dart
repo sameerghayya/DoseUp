@@ -6,6 +6,7 @@ import 'package:pharmacy/Purchase/purchaseClass.dart';
 import 'package:pharmacy/Purchase/addPurchase/addPurchaseController.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class AddPurchaseScreen extends StatelessWidget {
   AddPurchaseScreen({super.key});
@@ -263,8 +264,8 @@ class AddPurchaseScreen extends StatelessWidget {
                       minWidth: double.infinity,
                       height: 50,
                       color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.blue.shade500
-                          : Colors.blue.shade100,
+                          ? mySeedColor1
+                          : mySeedColor2,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.0),
                       ),

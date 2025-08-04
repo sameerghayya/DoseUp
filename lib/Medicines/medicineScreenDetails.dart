@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pharmacy/Medicines/medicinesClass.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class MedicineScreenDetails extends StatelessWidget {
   final Medicine medicine;
@@ -141,8 +142,8 @@ class MedicineScreenDetails extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(40),
                       color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.grey.shade500
-                          : Colors.grey.shade900,
+                          ? mySeedColor1
+                          : mySeedColor2,
                     ),
                     width: 200,
                     height: 50,

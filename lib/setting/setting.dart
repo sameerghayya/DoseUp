@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/login/validationController.dart';
 import 'package:pharmacy/main.dart';
 import 'package:pharmacy/extras/theme.dart';
@@ -23,13 +24,11 @@ class Setting extends StatelessWidget {
               padding: EdgeInsets.only(left: 30),
               child: Container(
                 padding: EdgeInsets.all(5),
-                width: 100,
+                width: 90,
                 decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      colors: [Colors.blue.shade800, Colors.black],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? mySeedColor1
+                        : mySeedColor2,
                     borderRadius: BorderRadius.circular(10)),
                 child: Text(
                   'Setting',

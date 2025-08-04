@@ -6,7 +6,7 @@ final Color mySeedColor2 = Colors.purpleAccent;
 final ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: mySeedColor1,
+    seedColor: mySeedColor2,
     brightness: Brightness.light,
   ),
 );
@@ -14,7 +14,7 @@ final ThemeData lightTheme = ThemeData(
 final ThemeData darkTheme = ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: mySeedColor2,
+    seedColor: mySeedColor1,
     brightness: Brightness.dark,
   ),
 );

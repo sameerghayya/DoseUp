@@ -110,7 +110,7 @@ class MedicinesScreen extends StatelessWidget {
                 trailing: MaterialButton(
                   height: 100,
                   color:
-                      Theme.of(context).brightness == Brightness.dark ? mySeedColor2 : mySeedColor1,
+                      Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor1,
                   onPressed: () {
                     Get.to(() => MedicineScreenDetails(medicine: med));
                   },

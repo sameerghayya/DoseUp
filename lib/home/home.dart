@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pharmacy/Profile/profile.dart';
+import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/login/validationController.dart';
@@ -49,9 +50,8 @@ class Home extends StatelessWidget {
             )),
           ),
           bottomNavigationBar: NavigationBar(
-            indicatorColor: Theme.of(context).brightness == Brightness.dark
-                ? Colors.blue.shade800
-                : Colors.blue.shade100,
+            indicatorColor:
+                Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor2,
             selectedIndex: controller.currentindex.value,
             onDestinationSelected: controller.changetab,
             destinations: [

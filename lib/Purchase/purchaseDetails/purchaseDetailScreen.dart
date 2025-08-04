@@ -112,6 +112,9 @@ class Purchasedetailscreen extends StatelessWidget {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          Divider(
+                            height: 5,
+                          ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -127,28 +130,40 @@ class Purchasedetailscreen extends StatelessWidget {
                             height: 5,
                           ),
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Dose: ${item.dose}'),
+                              Text('Dose:'),
+                              Text("${item.dose}"),
                             ],
                           ),
-                          Row(
-                            children: [
-                              Text('Quantity: ${item.quantityOfBatch}'),
-                            ],
+                          Divider(
+                            height: 5,
                           ),
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Price: \$${item.purchasePrice}'),
+                              Text('Quantity:'),
+                              Text(item.quantityOfBatch.toString()),
                             ],
                           ),
-                          Row(
-                            children: [
-                              Text('Batch #: ${item.batchNumber}'),
-                            ],
+                          Divider(
+                            height: 5,
                           ),
                           Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('Expiry: ${item.expirationDate}'),
+                              Text('Price:'),
+                              Text('${item.purchasePrice}'),
+                            ],
+                          ),
+                          Divider(
+                            height: 5,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('Expiry:'),
+                              Text('${item.expirationDate}'),
                             ],
                           ),
                         ],
