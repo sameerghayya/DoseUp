@@ -95,8 +95,8 @@ class Homepage extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Container(
-                                      width: 80,
-                                      height: 80,
+                                      width: 70,
+                                      height: 70,
                                       decoration: BoxDecoration(
                                         color: buttoncolors[index],
                                         shape: BoxShape.circle,

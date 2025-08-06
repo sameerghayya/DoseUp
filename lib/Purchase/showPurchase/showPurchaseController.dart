@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class PurchaseListController extends GetxController {
   var isLoading = false.obs;
   var invoices = <ShowPurchases>[].obs;
-  @override
+
   @override
   void onInit() async {
     fetchInvoices();

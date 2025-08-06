@@ -50,8 +50,6 @@ class Home extends StatelessWidget {
             )),
           ),
           bottomNavigationBar: NavigationBar(
-            indicatorColor:
-                Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor2,
             selectedIndex: controller.currentindex.value,
             onDestinationSelected: controller.changetab,
             destinations: [

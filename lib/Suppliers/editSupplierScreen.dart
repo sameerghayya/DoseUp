@@ -13,9 +13,10 @@ class EditSupplierSscreen extends StatelessWidget {
   final Suppliers supplier;
   @override
   Widget build(BuildContext context) {
-    final TextEditingController newnameController = TextEditingController();
-    final TextEditingController newphoneController = TextEditingController();
-    final TextEditingController newaddressController = TextEditingController();
+    final TextEditingController newnameController = TextEditingController(text: supplier.name);
+    final TextEditingController newphoneController = TextEditingController(text: supplier.phone);
+    final TextEditingController newaddressController =
+        TextEditingController(text: supplier.address);
 
     return Scaffold(
       appBar: AppBar(

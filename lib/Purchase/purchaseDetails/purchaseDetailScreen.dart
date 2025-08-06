@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:pharmacy/Purchase/editPurchaseScreen.dart/editPurchaseScreen.dart';
 import 'package:pharmacy/Purchase/purchaseDetails/purchaseDetailesController.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class Purchasedetailscreen extends StatelessWidget {
   Purchasedetailscreen({super.key, required this.purchaseId});
@@ -32,7 +34,7 @@ class Purchasedetailscreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Purchase Bill ID: ${invoice.id}',
+                    'Purchase Bill ID:',
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                   ),
                   Text(
@@ -170,6 +172,45 @@ class Purchasedetailscreen extends StatelessWidget {
                       ),
                     ),
                   )),
+              SizedBox(
+                height: 40,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  OutlinedButton(
+                    onPressed: () {
+                      Get.to(() => EditPurchaseScreen(editID: invoice.id));
+                    },
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: mySeedColor1,
+                      side: BorderSide(color: mySeedColor1, width: 2),
+                      minimumSize: Size(150, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text("Edit",
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20)),
+                  ),
+                  OutlinedButton(
+                    onPressed: () {},
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(150, 50),
+                      side: BorderSide(color: Colors.redAccent, width: 2),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      "Delete",
+                      style:
+                          TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
+                    ),
+                  )
+                ],
+              )
             ],
           );
         },
