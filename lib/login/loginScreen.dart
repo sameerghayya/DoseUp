@@ -14,9 +14,7 @@ class LoginScreen extends StatelessWidget {
         height: 1000,
         decoration: BoxDecoration(
             gradient: LinearGradient(
-          colors: Theme.of(context).brightness == Brightness.dark
-              ? [mySeedColor1, Colors.black]
-              : [mySeedColor2, Colors.black],
+          colors: [mySeedColor1, Colors.black],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         )),
@@ -27,12 +25,7 @@ class LoginScreen extends StatelessWidget {
               SizedBox(
                 height: 80,
               ),
-              Image.asset(
-                  height: 300,
-                  width: 300,
-                  color:
-                      Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black,
-                  "Images/667591a1-2d55-48cf-bbc0-6f7a53893d19.png"),
+              Image.asset(height: 300, width: 300, color: Colors.white, "Images/myicon.png"),
               SizedBox(
                 height: 10,
               ),
@@ -45,6 +38,7 @@ class LoginScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           errorText: valid.usernameerror.value,
                           hintText: 'Enter username',
+                          hintStyle: TextStyle(color: Colors.grey.shade600),
                           labelStyle: TextStyle(color: Colors.black),
                           floatingLabelBehavior: FloatingLabelBehavior.auto,
                           filled: true,
@@ -65,6 +59,7 @@ class LoginScreen extends StatelessWidget {
                           errorText: valid.passworderror.value,
                           floatingLabelBehavior: FloatingLabelBehavior.auto,
                           hintText: 'Enter password',
+                          hintStyle: TextStyle(color: Colors.grey.shade600),
                           filled: true,
                           fillColor: Theme.of(context).brightness == Brightness.dark
                               ? Colors.grey.shade800
@@ -85,9 +80,7 @@ class LoginScreen extends StatelessWidget {
                     ? CircularProgressIndicator(color: Colors.white)
                     : MaterialButton(
                         minWidth: double.infinity,
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? mySeedColor1
-                            : mySeedColor2,
+                        color: mySeedColor1,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12.0),
                         ),
@@ -99,7 +92,10 @@ class LoginScreen extends StatelessWidget {
                           await valid.login(
                               valid.usernamecontroller.text, valid.passwordcontroller.text);
                         },
-                        child: Text('Login'),
+                        child: Text(
+                          'Login',
+                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                        ),
                       ),
               ),
             ],

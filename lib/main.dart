@@ -7,7 +7,6 @@ import 'package:pharmacy/home/home.dart';
 import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/homepage/scanner_page.dart';
 import 'package:pharmacy/login/loginScreen.dart';
-import 'package:pharmacy/login/shared_preferences.dart';
 import 'package:pharmacy/notifiaction/notifications_screen.dart';
 import 'package:pharmacy/profile/profile.dart';
 import 'package:pharmacy/search/search.dart';

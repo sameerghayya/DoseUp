@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:pharmacy/Medicines/medicinesScreen.dart';
-import 'package:pharmacy/Purchase/addPurchase/addPurchaseScreen.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseHome.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseNoBarcode/addPurchaseScreen.dart';
 import 'package:pharmacy/Purchase/showPurchase/showPurchasesScreen.dart';
+import 'package:pharmacy/Sell/showSales/showSellsScreen.dart';
 import 'package:pharmacy/Suppliers/showSuppliersScreen.dart';
 import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/homepage/items.dart';
@@ -18,33 +20,29 @@ class Homepage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         body: SingleChildScrollView(
+          padding: EdgeInsets.all(20),
           child: Column(
             children: [
-              Padding(
-                  padding: EdgeInsets.only(
-                top: 10,
-              )),
-              Padding(
-                padding: EdgeInsets.all(18),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    padding: EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                        color: Theme.of(context).brightness == Brightness.dark
-                            ? mySeedColor1
-                            : mySeedColor2,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Text(
-                      'Homepage',
-                      style:
-                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-                    ),
-                  ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Homepage',
+                  style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Get.isDarkMode ? Colors.white : Colors.black),
                 ),
               ),
+              Divider(
+                height: 15,
+                color: mySeedColor1,
+                thickness: 4,
+              ),
+              SizedBox(
+                height: 10,
+              ),
               Padding(
-                padding: EdgeInsets.all(8),
+                padding: EdgeInsets.all(1),
                 child: Container(
                   height: 400,
                   width: 400,
@@ -61,7 +59,7 @@ class Homepage extends StatelessWidget {
                             switch (index) {
                               case 0:
                                 print('Purchase Tapped');
-                                Get.to(() => AddPurchaseScreen());
+                                Get.to(() => Addpurchasehome());
                                 break;
                               case 1:
                                 print('Medicines Clicked');
@@ -75,6 +73,7 @@ class Homepage extends StatelessWidget {
                                 break;
                               case 4:
                                 print('Selling Bills Tapped');
+                                Get.to(() => Showsellsscreen());
                                 break;
                               case 5:
                                 print('Suppliers Tapped');
@@ -83,12 +82,10 @@ class Homepage extends StatelessWidget {
                             }
                           },
                           child: Material(
-                            color: Colors.transparent,
                             child: Ink(
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).brightness == Brightness.dark
-                                      ? Colors.grey.shade900
-                                      : Colors.grey.shade200,
+                                  color:
+                                      Get.isDarkMode ? Colors.grey.shade900 : Colors.grey.shade200,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Column(
@@ -100,17 +97,11 @@ class Homepage extends StatelessWidget {
                                       decoration: BoxDecoration(
                                         color: buttoncolors[index],
                                         shape: BoxShape.circle,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.white12,
-                                            blurRadius: 8,
-                                            offset: Offset(0, 4),
-                                          ),
-                                        ],
                                       ),
                                       child: Icon(
                                         buttonicons[index],
-                                        size: 50,
+                                        color: Colors.white,
+                                        size: 45,
                                       ),
                                     ),
                                     SizedBox(
@@ -123,7 +114,7 @@ class Homepage extends StatelessWidget {
                                             ? Colors.white
                                             : Colors.black,
                                         fontWeight: FontWeight.bold,
-                                        fontSize: 16,
+                                        fontSize: 14,
                                       ),
                                     ),
                                   ],
@@ -137,8 +128,7 @@ class Homepage extends StatelessWidget {
           ),
         ),
         floatingActionButton: FloatingActionButton(
-          backgroundColor:
-              Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor2,
+          backgroundColor: mySeedColor1,
           focusColor: Colors.blueAccent,
           foregroundColor: Colors.blueAccent,
           child: Icon(

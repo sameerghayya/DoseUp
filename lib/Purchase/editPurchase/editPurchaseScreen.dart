@@ -2,32 +2,42 @@ import 'package:dropdown_search/dropdown_search.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:pharmacy/Purchase/editPurchase/editPurchaseController.dart';
 import 'package:pharmacy/Purchase/purchaseClass.dart';
-import 'package:pharmacy/Purchase/addPurchase/addPurchaseController.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseNoBarcode/addPurchaseController.dart';
+import 'package:pharmacy/Purchase/purchaseDetails/purchaseDetailesClass.dart';
+import 'package:pharmacy/Purchase/purchaseDetails/purchaseDetailesController.dart';
 import 'package:pharmacy/Purchase/showPurchase/showPurchasesClass.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
 import 'package:pharmacy/extras/themeData.dart';
 
 class EditPurchaseScreen extends StatelessWidget {
-  EditPurchaseScreen({super.key, required this.editID});
-  final Purchasecontroller purchasecontroller = Get.put(Purchasecontroller());
-  final int editID;
+  EditPurchaseScreen(
+      {super.key,
+      required this.medicineDetail,
+      required this.purchaseId,
+      required this.supplierName});
+  final EditPurchaseController purchasecontroller = Get.put(EditPurchaseController());
+  final PurchaseDetailController detailController = Get.find<PurchaseDetailController>();
   final formKey = GlobalKey<FormState>();
-
-  final scientificNameController = TextEditingController();
-  final warningsController = TextEditingController();
-  final tradeNameController = TextEditingController();
-  final manufacturerNameController = TextEditingController();
-  final typeController = TextEditingController();
-  final doseController = TextEditingController();
-  final expirationDateController = TextEditingController();
-  final quantityController = TextEditingController();
-  final purchasePriceController = TextEditingController();
-  final barcodeController = TextEditingController();
-
+  final String supplierName;
+  final MedicineDetail medicineDetail;
+  final int purchaseId;
   @override
   Widget build(BuildContext context) {
+    final scientificNameController = TextEditingController(text: medicineDetail.scientificName);
+    final warningsController = TextEditingController();
+    final tradeNameController = TextEditingController(text: medicineDetail.tradeName);
+    final manufacturerNameController = TextEditingController(text: medicineDetail.manufacturerName);
+    final typeController = TextEditingController(text: medicineDetail.type);
+    final doseController = TextEditingController(text: medicineDetail.dose);
+    final expirationDateController = TextEditingController(text: medicineDetail.expirationDate);
+    final quantityController = TextEditingController(text: medicineDetail.quantity.toString());
+    final purchasePriceController =
+        TextEditingController(text: medicineDetail.purchasePrice.toString());
+    final barcodeController = TextEditingController(text: medicineDetail.barcode);
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Edit Purchase'),
@@ -50,8 +60,8 @@ class EditPurchaseScreen extends StatelessWidget {
                   ),
                   DropdownSearch<Suppliers>(
                     items: purchasecontroller.suppliersfetchcontroller.suppliers,
-                    selectedItem: purchasecontroller.suppliers
-                        .firstWhereOrNull((s) => s.id == purchasecontroller.supplierId.value),
+                    selectedItem: purchasecontroller.suppliersfetchcontroller.suppliers
+                        .firstWhereOrNull((s) => s.name == supplierName),
                     itemAsString: (Suppliers s) => s.name,
                     dropdownDecoratorProps: DropDownDecoratorProps(
                       dropdownSearchDecoration: InputDecoration(
@@ -265,9 +275,7 @@ class EditPurchaseScreen extends StatelessWidget {
                     () => MaterialButton(
                       minWidth: double.infinity,
                       height: 50,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? mySeedColor1
-                          : mySeedColor2,
+                      color: mySeedColor1,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.0),
                       ),
@@ -296,12 +304,12 @@ class EditPurchaseScreen extends StatelessWidget {
 
                                 purchasecontroller.clearBatches();
                                 purchasecontroller.addBatch(batch);
-                                purchasecontroller.sendPurchase();
+                                purchasecontroller.updatePurchase(purchaseId);
                               }
                             },
                       child: purchasecontroller.isLoading.value
                           ? CircularProgressIndicator(color: Colors.white)
-                          : Text('Submit Purchase'),
+                          : Text('Update Purchase'),
                     ),
                   ),
                   SizedBox(

@@ -12,38 +12,23 @@ import 'package:pharmacy/setting/logout.dart';
 class Setting extends StatelessWidget {
   final ThemeController controller = Get.find();
   final ValidationController valid = Get.find<ValidationController>();
+  final LogoutController loggedout = Get.put(LogoutController());
   Setting({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView(
-        children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Container(
-              padding: EdgeInsets.only(left: 30),
-              child: Container(
-                padding: EdgeInsets.all(5),
-                width: 90,
-                decoration: BoxDecoration(
-                    color: Theme.of(context).brightness == Brightness.dark
-                        ? mySeedColor1
-                        : mySeedColor2,
-                    borderRadius: BorderRadius.circular(10)),
-                child: Text(
-                  'Setting',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white),
-                ),
-              ),
-            ),
-          ),
-          SizedBox(
-            height: 10,
-          ),
-          Align(
-            alignment: Alignment.center,
-            child: Container(
-                padding: EdgeInsets.all(10),
+      appBar: AppBar(
+        title: Text(
+          'Setting',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
                 width: 350,
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(30)),
                 child: Column(
@@ -187,37 +172,41 @@ class Setting extends StatelessWidget {
                     SizedBox(
                       height: 10,
                     ),
-                    MaterialButton(
-                      minWidth: double.infinity,
-                      height: 80,
-                      elevation: 0,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? Colors.grey.shade900
-                          : Colors.grey.shade200,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
-                      onPressed: () async {
-                        String? token = await getToken();
-                        print(token);
-                        logout(token!);
-                      },
-                      child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Row(
-                            children: [
-                              Icon(Icons.logout),
-                              SizedBox(
-                                width: 10,
+                    Obx(
+                      () => loggedout.isLoading.value
+                          ? Center(child: CircularProgressIndicator(color: Colors.white))
+                          : MaterialButton(
+                              minWidth: double.infinity,
+                              height: 80,
+                              elevation: 0,
+                              color: Theme.of(context).brightness == Brightness.dark
+                                  ? Colors.grey.shade900
+                                  : Colors.grey.shade200,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12.0),
                               ),
-                              Text("Logout"),
-                            ],
-                          )),
+                              onPressed: () async {
+                                String? token = await getToken();
+                                print(token);
+                                loggedout.logout(token!);
+                              },
+                              child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.logout),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Text("Logout"),
+                                    ],
+                                  )),
+                            ),
                     ),
                   ],
                 )),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

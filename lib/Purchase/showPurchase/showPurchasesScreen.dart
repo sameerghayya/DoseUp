@@ -47,7 +47,8 @@ class PurchaseListScreen extends StatelessWidget {
               ),
               child: ListTile(
                 onTap: () {
-                  Get.to(() => Purchasedetailscreen(purchaseId: purchase.id));
+                  Get.to(() =>
+                      PurchaseDetailScreen(purchaseDetail: purchase, purchaseId: purchase.id));
                 },
                 title: Text(
                   'ID: ${purchase.id}',
@@ -78,9 +79,14 @@ class PurchaseListScreen extends StatelessWidget {
                   color:
                       Theme.of(context).brightness == Brightness.dark ? mySeedColor1 : mySeedColor1,
                   onPressed: () {
-                    Get.to(() => Purchasedetailscreen(purchaseId: purchase.id));
+                    Get.to(() =>
+                        PurchaseDetailScreen(purchaseDetail: purchase, purchaseId: purchase.id));
                   },
-                  child: Icon(Icons.arrow_forward, color: Colors.white),
+                  child: Icon(
+                    Icons.arrow_circle_right_outlined,
+                    color: Colors.white,
+                    size: 30,
+                  ),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   padding: EdgeInsets.zero,
                   elevation: 2,

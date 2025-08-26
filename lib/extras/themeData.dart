@@ -2,11 +2,10 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 final Color mySeedColor1 = Colors.deepPurpleAccent;
-final Color mySeedColor2 = Colors.purpleAccent.shade700;
 final ThemeData lightTheme = ThemeData(
   useMaterial3: true,
   colorScheme: ColorScheme.fromSeed(
-    seedColor: mySeedColor2,
+    seedColor: mySeedColor1,
     brightness: Brightness.light,
   ),
   navigationBarTheme: NavigationBarThemeData(

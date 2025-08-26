@@ -6,6 +6,7 @@ import 'package:pharmacy/Suppliers/editSupplierScreen.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
 import 'package:pharmacy/extras/theme.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class Showsuppliersscreen extends StatelessWidget {
   Showsuppliersscreen({super.key});
@@ -121,45 +122,54 @@ class Showsuppliersscreen extends StatelessWidget {
                   ],
                 ),
                 trailing: Container(
-                  width: 100,
+                  width: 120,
                   child: Row(
                     children: [
-                      IconButton(
-                        onPressed: () {
-                          Get.to(() => EditSupplierSscreen(supplier: supplier));
-                        },
-                        icon: Icon(Icons.edit),
-                      ),
-                      IconButton(
-                        icon: Icon(
-                          Icons.delete,
-                          color: Colors.red,
-                          size: 30,
+                      Expanded(
+                        child: MaterialButton(
+                          height: 50,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          color: mySeedColor1,
+                          onPressed: () {
+                            Get.to(() => EditSupplierSscreen(supplier: supplier));
+                          },
+                          child: Text('Edit'),
                         ),
-                        onPressed: () {
-                          Get.closeAllSnackbars();
-                          Get.defaultDialog(
-                            title: "Delete Supplier",
-                            middleText: "Are you sure you want to delete ${supplier.name}?",
-                            confirm: ElevatedButton(
-                              onPressed: () async {
-                                Get.back();
-                                await controller.deleteSupplier(supplier.id);
-                              },
-                              child: Text(
-                                "Yes",
-                                style: TextStyle(color: Colors.white),
+                      ),
+                      Expanded(
+                        child: MaterialButton(
+                          child: Icon(
+                            Icons.delete,
+                            color: Colors.red,
+                            size: 35,
+                          ),
+                          onPressed: () {
+                            Get.closeAllSnackbars();
+                            Get.defaultDialog(
+                              title: "Delete Supplier",
+                              middleText: "Are you sure you want to delete ${supplier.name}?",
+                              confirm: ElevatedButton(
+                                onPressed: () async {
+                                  Get.back();
+                                  await controller.deleteSupplier(supplier.id);
+                                },
+                                child: Text(
+                                  "Yes",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.redAccent,
+                                ),
                               ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.redAccent,
+                              cancel: TextButton(
+                                onPressed: () => Get.back(),
+                                child: Text("Cancel"),
                               ),
-                            ),
-                            cancel: TextButton(
-                              onPressed: () => Get.back(),
-                              child: Text("Cancel"),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ],
                   ),

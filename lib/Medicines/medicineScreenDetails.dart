@@ -141,9 +141,7 @@ class MedicineScreenDetails extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(40),
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? mySeedColor1
-                          : mySeedColor2,
+                      color: mySeedColor1,
                     ),
                     width: 200,
                     height: 50,

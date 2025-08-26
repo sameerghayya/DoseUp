@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:pharmacy/Purchase/purchaseClass.dart';
-import 'package:pharmacy/Purchase/addPurchase/addPurchaseController.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseNoBarcode/addPurchaseController.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
 import 'package:pharmacy/extras/themeData.dart';
 
 class AddPurchaseScreen extends StatelessWidget {
   AddPurchaseScreen({super.key});
-  final Purchasecontroller purchasecontroller = Get.put(Purchasecontroller());
+  final Addpurchasecontroller purchasecontroller = Get.put(Addpurchasecontroller());
 
   final formKey = GlobalKey<FormState>();
 
@@ -27,9 +27,6 @@ class AddPurchaseScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Add New Purchase'),
-      ),
       body: Padding(
         padding: EdgeInsets.all(30),
         child: Obx(() {
@@ -37,15 +34,11 @@ class AddPurchaseScreen extends StatelessWidget {
               purchasecontroller.suppliersfetchcontroller.suppliers.isEmpty) {
             return Center(child: CircularProgressIndicator());
           }
-
           return Form(
             key: formKey,
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  SizedBox(
-                    height: 12,
-                  ),
                   DropdownSearch<Suppliers>(
                     items: purchasecontroller.suppliersfetchcontroller.suppliers,
                     selectedItem: purchasecontroller.suppliers
@@ -257,15 +250,14 @@ class AddPurchaseScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
+                    validator: (v) => v!.isEmpty ? "Required" : null,
                   ),
                   const SizedBox(height: 24),
                   Obx(
                     () => MaterialButton(
                       minWidth: double.infinity,
                       height: 50,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? mySeedColor1
-                          : mySeedColor2,
+                      color: mySeedColor1,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.0),
                       ),
@@ -296,6 +288,7 @@ class AddPurchaseScreen extends StatelessWidget {
                                 purchasecontroller.addBatch(batch);
                                 purchasecontroller.sendPurchase();
                               }
+                              FocusScope.of(context).unfocus();
                             },
                       child: purchasecontroller.isLoading.value
                           ? CircularProgressIndicator(color: Colors.white)

@@ -11,7 +11,7 @@ import 'package:pharmacy/extras/link.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
-class Purchasecontroller extends GetxController {
+class Addpurchasecontroller extends GetxController {
   final Suppliersfetchcontroller suppliersfetchcontroller = Get.put(Suppliersfetchcontroller());
 
   var isLoading = false.obs;
@@ -81,6 +81,7 @@ class Purchasecontroller extends GetxController {
           margin: EdgeInsets.all(16),
         );
         print(response.statusCode);
+        print(response.body);
       }
     } catch (e) {
       Get.snackbar("Exception", e.toString());

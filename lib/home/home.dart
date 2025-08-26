@@ -5,14 +5,18 @@ import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/login/validationController.dart';
+import 'package:pharmacy/search/search.dart';
+import 'package:pharmacy/setting/logout.dart';
 import 'package:pharmacy/setting/setting.dart';
 
 class Home extends StatelessWidget {
   final ValidationController controllers = Get.put(ValidationController());
   final BottomNavigationBarController controller = Get.put(BottomNavigationBarController());
+  final logOut = Get.lazyPut(() => LogoutController());
+
   final List<Widget> pages = [
     Homepage(),
-    Setting(),
+    Search(),
     Profile(),
   ];
   Home({super.key});
@@ -32,10 +36,10 @@ class Home extends StatelessWidget {
             actions: [
               IconButton(
                 onPressed: () {
-                  Get.toNamed('/Search');
+                  Get.to(() => Setting());
                 },
                 icon: Icon(
-                  Icons.search,
+                  Icons.settings,
                   size: 30,
                 ),
               ),
@@ -54,7 +58,7 @@ class Home extends StatelessWidget {
             onDestinationSelected: controller.changetab,
             destinations: [
               NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-              NavigationDestination(icon: const Icon(Icons.settings), label: 'Settings'),
+              NavigationDestination(icon: const Icon(Icons.find_in_page), label: 'Search'),
               NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
             ],
           ),

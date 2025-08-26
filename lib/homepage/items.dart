@@ -9,12 +9,12 @@ List<String> buttonlabels = [
   'Suppliers',
 ];
 List<Color> buttoncolors = [
-  Colors.redAccent,
-  Colors.blueGrey,
-  Colors.lightGreenAccent,
-  Colors.blueAccent,
-  Colors.greenAccent,
-  Colors.pinkAccent,
+  Colors.deepPurple.shade500,
+  Colors.deepPurple.shade500,
+  Colors.deepPurple.shade500,
+  Colors.deepPurple.shade500,
+  Colors.deepPurple.shade500,
+  Colors.deepPurple.shade500,
 ];
 List<IconData> buttonicons = [
   Icons.add_shopping_cart,
