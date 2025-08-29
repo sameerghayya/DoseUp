@@ -65,7 +65,15 @@ class Addpurchasecontroller extends GetxController {
         Get.snackbar(
           "Success",
           "Purchase submitted successfully",
-          backgroundColor: Colors.greenAccent,
+          titleText: Text(
+            "Success",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          messageText: Text(
+            "Purchase submitted successfully",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          backgroundColor: Colors.green,
           colorText: Colors.white,
           snackPosition: SnackPosition.BOTTOM,
           margin: EdgeInsets.all(16),

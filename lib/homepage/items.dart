@@ -18,9 +18,9 @@ List<Color> buttoncolors = [
 ];
 List<IconData> buttonicons = [
   Icons.add_shopping_cart,
-  Icons.medical_information,
+  Icons.medication_outlined,
   Icons.sell,
   Icons.check_box,
   Icons.sell_outlined,
-  Icons.people,
+  Icons.person_2_outlined,
 ];

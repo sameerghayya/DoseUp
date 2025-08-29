@@ -118,6 +118,19 @@ class MedicineScreenDetails extends StatelessWidget {
                 Divider(
                   height: 20,
                 ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Price', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                    Text(
+                      medicine.sellingPrice.toString(),
+                      style: TextStyle(fontSize: 18),
+                    ),
+                  ],
+                ),
+                Divider(
+                  height: 20,
+                ),
                 Text('Warnings', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
                 SizedBox(
                   height: 5,
@@ -135,46 +148,16 @@ class MedicineScreenDetails extends StatelessWidget {
                       child: Text(medicine.scientificNameWarnings),
                     )),
                 SizedBox(
-                  height: 80,
+                  height: 20,
                 ),
-                Center(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(40),
-                      color: mySeedColor1,
-                    ),
-                    width: 200,
-                    height: 50,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Price:',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 25,
-                              color: Theme.of(context).brightness == Brightness.dark
-                                  ? Colors.white
-                                  : Colors.white),
-                        ),
-                        SizedBox(
-                          width: 20,
-                        ),
-                        Text(
-                          medicine.sellingPrice.toString(),
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 30,
-                              color: Theme.of(context).brightness == Brightness.dark
-                                  ? Colors.white
-                                  : Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
+                Row(
+                  children: [
+                    Text('Alternatives',
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                  ],
                 )
               ],
-            )
+            ),
           ],
         ));
   }
