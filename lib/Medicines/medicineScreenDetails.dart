@@ -1,15 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:pharmacy/Medicines/alternativeMedicineController.dart';
 import 'package:pharmacy/Medicines/medicinesClass.dart';
 import 'package:pharmacy/extras/themeData.dart';
 
 class MedicineScreenDetails extends StatelessWidget {
   final Medicine medicine;
+  final Alternativemedicinecontroller altcontroller = Get.put(Alternativemedicinecontroller());
   MedicineScreenDetails({super.key, required this.medicine});
 
   @override
   Widget build(BuildContext context) {
+    altcontroller.alternatives(medicine.barcode);
     return Scaffold(
         appBar: AppBar(
           title: Text(
@@ -150,10 +155,56 @@ class MedicineScreenDetails extends StatelessWidget {
                 SizedBox(
                   height: 20,
                 ),
-                Row(
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Alternatives',
                         style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                    SizedBox(
+                      height: 20,
+                    ),
+                    Obx(() {
+                      if (altcontroller.isLoading.value) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      if (altcontroller.medicines.isEmpty) {
+                        return Center(
+                          child: Text(
+                            "No alternatives found",
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        );
+                      }
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: altcontroller.medicines.length,
+                        itemBuilder: (context, index) {
+                          final Medicine med = altcontroller.medicines[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: ListTile(
+                              title: Text(
+                                med.tradeName,
+                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                              ),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text("Scientific: ${med.scientificName}"),
+                                  Text("Type: ${med.type}  - Dose: ${med.dose}"),
+                                  Text("Available: ${med.availableQuantity} units"),
+                                  Text("Price: ${med.sellingPrice}"),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    }),
                   ],
                 )
               ],

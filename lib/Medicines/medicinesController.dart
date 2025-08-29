@@ -51,7 +51,7 @@ class MedicineController extends GetxController {
 
   void searchMedicines(String query) async {
     if (query.trim().isEmpty) {
-      fetchMedicines(); // fallback to full list
+      fetchMedicines();
       return;
     }
     final prefs = await SharedPreferences.getInstance();

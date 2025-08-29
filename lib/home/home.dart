@@ -59,7 +59,7 @@ class Home extends StatelessWidget {
             destinations: [
               NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
               NavigationDestination(icon: const Icon(Icons.find_in_page), label: 'Search'),
-              NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
+              NavigationDestination(icon: Icon(Icons.list_alt), label: 'Expired'),
             ],
           ),
         ));
