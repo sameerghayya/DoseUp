@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
+import 'package:pharmacy/extras/themeData.dart';
 
 class EditSupplierSscreen extends StatelessWidget {
   EditSupplierSscreen({
@@ -66,9 +67,7 @@ class EditSupplierSscreen extends StatelessWidget {
             Obx(() => MaterialButton(
                   minWidth: double.infinity,
                   height: 50,
-                  color: Theme.of(context).brightness == Brightness.dark
-                      ? Colors.blue.shade500
-                      : Colors.blue.shade100,
+                  color: mySeedColor1,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12.0),
                   ),

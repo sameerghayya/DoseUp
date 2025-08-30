@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:pharmacy/Profile/profile.dart';
+import 'package:pharmacy/Expired/ExpiredScreen.dart';
+
 import 'package:pharmacy/extras/themeData.dart';
 import 'package:pharmacy/home/bottomnavigatonbarconttroller.dart';
 import 'package:pharmacy/homepage/homepage.dart';
@@ -17,7 +18,7 @@ class Home extends StatelessWidget {
   final List<Widget> pages = [
     Homepage(),
     Search(),
-    Profile(),
+    Expiredscreen(),
   ];
   Home({super.key});
   @override
@@ -25,14 +26,6 @@ class Home extends StatelessWidget {
     return Obx(() => Scaffold(
           body: pages[controller.currentindex.value],
           appBar: AppBar(
-            leading: IconButton(
-                onPressed: () {
-                  Get.toNamed('/Notification');
-                },
-                icon: Icon(
-                  Icons.notifications,
-                  size: 30,
-                )),
             actions: [
               IconButton(
                 onPressed: () {
@@ -44,14 +37,16 @@ class Home extends StatelessWidget {
                 ),
               ),
             ],
-            title: Center(
-                child: Text(
-              'DoseUp',
-              style: TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 30,
+            title: Padding(
+              padding: const EdgeInsets.all(4.0),
+              child: Text(
+                'DoseUp',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 30,
+                ),
               ),
-            )),
+            ),
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: controller.currentindex.value,

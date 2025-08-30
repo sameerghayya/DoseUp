@@ -7,6 +7,7 @@ import 'package:pharmacy/extras/theme.dart';
 import 'package:pharmacy/login/loginScreen.dart';
 
 import 'package:pharmacy/login/shared_preferences.dart';
+import 'package:pharmacy/setting/About.dart';
 import 'package:pharmacy/setting/logout.dart';
 
 class Setting extends StatelessWidget {
@@ -156,7 +157,9 @@ class Setting extends StatelessWidget {
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.0),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        Get.to(() => About());
+                      },
                       child: Align(
                           alignment: Alignment.centerLeft,
                           child: Row(

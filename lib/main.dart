@@ -8,7 +8,7 @@ import 'package:pharmacy/homepage/homepage.dart';
 import 'package:pharmacy/homepage/scanner_page.dart';
 import 'package:pharmacy/login/loginScreen.dart';
 import 'package:pharmacy/notifiaction/notifications_screen.dart';
-import 'package:pharmacy/profile/profile.dart';
+import 'package:pharmacy/Expired/ExpiredScreen.dart';
 import 'package:pharmacy/search/search.dart';
 import 'package:pharmacy/setting/setting.dart';
 
@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
           GetPage(name: '/Notification', page: () => Notifications()),
           GetPage(name: '/Search', page: () => Search()),
           GetPage(name: '/Settings', page: () => Setting()),
-          GetPage(name: '/Profile', page: () => Profile()),
+          GetPage(name: '/Expiredscreen', page: () => Expiredscreen()),
         ],
       ),
     );

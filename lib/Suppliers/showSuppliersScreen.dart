@@ -135,7 +135,10 @@ class Showsuppliersscreen extends StatelessWidget {
                           onPressed: () {
                             Get.to(() => EditSupplierSscreen(supplier: supplier));
                           },
-                          child: Text('Edit'),
+                          child: Text(
+                            'Edit',
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ),
                       Expanded(

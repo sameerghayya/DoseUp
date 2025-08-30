@@ -11,9 +11,25 @@ class Search extends StatelessWidget {
         length: 2,
         child: Scaffold(
           appBar: AppBar(
-            title: Text(
-              'Search',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            title: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Search',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 24,
+                    ),
+                  ),
+                  Divider(
+                    height: 15,
+                    color: mySeedColor1,
+                    thickness: 4,
+                  ),
+                ],
+              ),
             ),
             bottom: TabBar(
               indicator: UnderlineTabIndicator(

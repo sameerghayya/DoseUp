@@ -114,7 +114,11 @@ class MedicinesScreen extends StatelessWidget {
                   onPressed: () {
                     Get.to(() => MedicineScreenDetails(medicine: med));
                   },
-                  child: Icon(Icons.arrow_forward, color: Colors.white),
+                  child: Icon(
+                    Icons.arrow_circle_right_outlined,
+                    color: Colors.white,
+                    size: 30,
+                  ),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   padding: EdgeInsets.zero,
                   elevation: 2,

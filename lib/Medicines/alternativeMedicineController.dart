@@ -28,7 +28,7 @@ class Alternativemedicinecontroller extends GetxController {
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        final List<dynamic> altList = data['alternatives'] ?? [];
+        final List<dynamic> altList = data['alternative'] ?? [];
 
         medicines.value = altList.map((e) => Medicine.fromJson(e)).toList();
       } else {

@@ -24,3 +24,11 @@ List<IconData> buttonicons = [
   Icons.sell_outlined,
   Icons.person_2_outlined,
 ];
+List<Color> iconcolors = [
+  Colors.green.shade200,
+  Colors.blue.shade300,
+  Colors.red.shade200,
+  Colors.white,
+  Colors.black,
+  Colors.teal.shade300,
+];

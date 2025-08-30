@@ -54,7 +54,7 @@ class ValidationController extends GetxController {
         saveToken(mytoken);
 
         print(data);
-        Get.off(() => Home());
+        Get.offAll(() => Home());
       } else {
         isLoading.value = false;
         print('Login failed:  ${response.body}, ${response.statusCode}');
@@ -69,6 +69,8 @@ class ValidationController extends GetxController {
       }
     } catch (e) {
       print('Error: $e');
+    } finally {
+      isLoading.value = false;
     }
   }
 }

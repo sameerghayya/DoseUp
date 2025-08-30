@@ -66,6 +66,7 @@ class Homepage extends StatelessWidget {
                                 Get.to(() => MedicinesScreen());
                               case 2:
                                 print('Sell Tapped');
+                                Get.toNamed('/SannerPage');
                                 break;
                               case 3:
                                 print('Purchase Bills Tapped');
@@ -84,8 +85,9 @@ class Homepage extends StatelessWidget {
                           child: Material(
                             child: Ink(
                                 decoration: BoxDecoration(
-                                  color:
-                                      Get.isDarkMode ? Colors.grey.shade900 : Colors.grey.shade200,
+                                  color: Theme.of(context).brightness == Brightness.dark
+                                      ? Colors.grey.shade900
+                                      : Colors.grey.shade200,
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Column(
@@ -100,7 +102,7 @@ class Homepage extends StatelessWidget {
                                       ),
                                       child: Icon(
                                         buttonicons[index],
-                                        color: Colors.white,
+                                        color: iconcolors[index],
                                         size: 45,
                                       ),
                                     ),

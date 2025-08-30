@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pharmacy/Purchase/addPurchase/addPurchaseHome.dart';
 import 'package:pharmacy/Purchase/purchaseClass.dart';
 import 'package:pharmacy/Suppliers/suppliersClass.dart';
 import 'package:pharmacy/Suppliers/suppliersControllers.dart';
@@ -78,6 +79,7 @@ class Addpurchasecontroller extends GetxController {
           snackPosition: SnackPosition.BOTTOM,
           margin: EdgeInsets.all(16),
         );
+        Get.off(() => Addpurchasehome());
       } else {
         print(response.body);
         Get.snackbar(

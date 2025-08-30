@@ -5,18 +5,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ThemeController extends GetxController {
   RxBool isDarkMode = false.obs;
-
-  @override
-  void onInit() {
-    super.onInit();
-    loadTheme();
-  }
-
   Future<void> loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
     final savedTheme = prefs.getBool('isDarkMode') ?? false;
     isDarkMode.value = savedTheme;
     Get.changeThemeMode(savedTheme ? ThemeMode.dark : ThemeMode.light);
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    loadTheme();
   }
 
   Future<void> setDarkMode() async {
